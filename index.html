@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Intelligence Engine | ML CIA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Particle Network Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">&#129302;</span>
+            <span class="nav-title">ML CIA</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#hero" class="nav-link active">Home</a>
+            <a href="#slide-intro" class="nav-link">Introduction</a>
+            <a href="#slide2" class="nav-link">Dataset</a>
+            <a href="#slide4" class="nav-link">Supervised</a>
+            <a href="#slide5" class="nav-link">Logistic Reg</a>
+            <a href="#slide7" class="nav-link">Decision Tree</a>
+            <a href="#slide9" class="nav-link">Unsupervised</a>
+            <a href="#slide10" class="nav-link">K-Means</a>
+            <a href="#slide14" class="nav-link">PCA</a>
+            <a href="#slide16" class="nav-link">Random Forest</a>
+            <a href="#slide18" class="nav-link">Comparison</a>
+            <a href="#slide21" class="nav-link">Conclusion</a>
+            <a href="#slide22" class="nav-link">&#9889; Interactive</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="theme-icon">&#9789;</span>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ==================== SLIDE 1: HERO / INTRO ==================== -->
+    <section id="hero" class="slide hero-section">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                MACHINE LEARNING &mdash; CIA PROJECT
+            </div>
+            <h1 class="hero-title">
+                Customer Intelligence<br>
+                <span class="gradient-text">Engine</span>
+            </h1>
+            <p class="hero-subtitle">Predicting Customer Spending Capacity &amp; Identifying Purchasing Personas using Supervised, Unsupervised &amp; Dimensionality Reduction Techniques</p>
+            <div class="hero-tags">
+                <span class="tag">Logistic Regression</span>
+                <span class="tag">Decision Tree</span>
+                <span class="tag">K-Means</span>
+                <span class="tag">Hierarchical</span>
+                <span class="tag">PCA</span>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-num">2,240</span>
+                    <span class="stat-label">Customer Records</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-num">20</span>
+                    <span class="stat-label">Variables</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-num">3</span>
+                    <span class="stat-label">ML Categories</span>
+                </div>
+            </div>
+            <a href="#slide2" class="hero-cta">Explore Analysis <span>&darr;</span></a>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE: INTRODUCTION & PROBLEM STATEMENT ==================== -->
+    <section id="slide-intro" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">01b</span>
+                <h2 class="slide-title">Introduction &amp; Problem Statement</h2>
+                <p class="slide-desc">Why this project matters &mdash; from business pain to ML-powered solutions</p>
+            </div>
+
+            <div class="intro-grid">
+                <!-- DOMAIN OVERVIEW -->
+                <div class="intro-block domain-block">
+                    <div class="intro-block-icon">&#127758;</div>
+                    <h3>Domain Overview</h3>
+                    <p>This project operates in the domain of <strong>Marketing Analytics</strong> and <strong>Customer Relationship Management (CRM)</strong>. In today&rsquo;s data-driven retail landscape, companies collect vast amounts of customer data &mdash; demographics, purchasing habits, channel preferences, and campaign responses &mdash; but most of this data sits unused.</p>
+                    <p>The global CRM market is projected to reach <strong>$145.79 billion by 2028</strong>, driven by the need to understand customer behavior at scale. Retailers who leverage data-driven marketing see <strong>5&ndash;8&times; higher ROI</strong> compared to generic mass-marketing campaigns.</p>
+                    <div class="intro-highlight">
+                        <strong>Key Insight:</strong> The gap between data collection and actionable intelligence is where Machine Learning creates the most value.
+                    </div>
+                </div>
+
+                <!-- PROBLEM DEFINITION -->
+                <div class="intro-block problem-block">
+                    <div class="intro-block-icon">&#10071;</div>
+                    <h3>Problem Definition</h3>
+                    <p>A food retailer (iFood) has run <strong>6 marketing campaigns</strong> but struggles with two critical challenges:</p>
+                    <div class="problem-list">
+                        <div class="problem-item">
+                            <span class="problem-num">1</span>
+                            <div>
+                                <strong>Low Response Rates</strong>
+                                <p>Only <strong>15% of customers</strong> respond to campaigns. The remaining 85% receive marketing they ignore &mdash; wasting budget and causing customer fatigue.</p>
+                            </div>
+                        </div>
+                        <div class="problem-item">
+                            <span class="problem-num">2</span>
+                            <div>
+                                <strong>No Customer Segmentation</strong>
+                                <p>All 2,205 customers receive the <strong>same campaign</strong>. A premium wine buyer gets the same offer as a budget shopper &mdash; a one-size-fits-all approach that leaves revenue on the table.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="intro-highlight problem-highlight">
+                        <strong>Goal:</strong> Predict which customers will respond to the next campaign AND segment them into actionable personas for tailored marketing strategies.
+                    </div>
+                </div>
+
+                <!-- WHY ML -->
+                <div class="intro-block ml-block">
+                    <div class="intro-block-icon">&#129302;</div>
+                    <h3>Why Machine Learning?</h3>
+                    <div class="why-ml-grid">
+                        <div class="why-ml-item">
+                            <span class="why-ml-icon">&#128202;</span>
+                            <strong>High Dimensionality</strong>
+                            <p>39 features per customer &mdash; impossible for humans to find patterns across income, recency, 6 product categories, 4 shopping channels, and family composition simultaneously.</p>
+                        </div>
+                        <div class="why-ml-item">
+                            <span class="why-ml-icon">&#128257;</span>
+                            <strong>Non-Linear Relationships</strong>
+                            <p>Response depends on complex interactions: a high-income customer who hasn&rsquo;t purchased recently behaves differently from a low-income frequent buyer. Simple rules can&rsquo;t capture this.</p>
+                        </div>
+                        <div class="why-ml-item">
+                            <span class="why-ml-icon">&#128101;</span>
+                            <strong>Scalable Segmentation</strong>
+                            <p>Manually grouping 2,205 customers is impractical. Clustering algorithms can discover natural groupings in minutes and assign new customers automatically.</p>
+                        </div>
+                        <div class="why-ml-item">
+                            <span class="why-ml-icon">&#128184;</span>
+                            <strong>Measurable ROI</strong>
+                            <p>ML predictions can be directly translated into cost savings: targeting only predicted responders could reduce campaign costs by <strong>79%</strong> while retaining 80% of conversions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Approach Summary -->
+            <div class="approach-summary">
+                <h3>&#128736; Our Three-Pronged ML Approach</h3>
+                <div class="approach-cards">
+                    <div class="approach-card">
+                        <div class="approach-card-icon">&#127919;</div>
+                        <h4>Supervised Learning</h4>
+                        <p>Predict campaign response (Yes/No) using Logistic Regression, Decision Tree &amp; Random Forest</p>
+                        <span class="approach-tag">Classification</span>
+                    </div>
+                    <div class="approach-card">
+                        <div class="approach-card-icon">&#128200;</div>
+                        <h4>Unsupervised Learning</h4>
+                        <p>Discover natural customer segments using K-Means &amp; Hierarchical Clustering</p>
+                        <span class="approach-tag">Segmentation</span>
+                    </div>
+                    <div class="approach-card">
+                        <div class="approach-card-icon">&#128270;</div>
+                        <h4>Dimensionality Reduction</h4>
+                        <p>Identify the key factors that define customers using Principal Component Analysis (PCA)</p>
+                        <span class="approach-tag">Feature Extraction</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: DATASET OVERVIEW ==================== -->
+    <section id="slide2" class="slide">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">02</span>
+                <h2 class="slide-title">Dataset Overview &amp; Key Features</h2>
+                <p class="slide-desc">Customer Personality &amp; Purchasing Dataset &mdash; Real-world retail data from iFood marketing campaigns</p>
+            </div>
+
+            <!-- Dataset Source & Stats Bar -->
+            <div class="dataset-meta">
+                <div class="meta-item">
+                    <span class="meta-icon">&#128194;</span>
+                    <div>
+                        <strong>Source</strong>
+                        <span>iFood Marketing Campaign Dataset (Kaggle/GitHub)</span>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">&#128203;</span>
+                    <div>
+                        <strong>Raw Size</strong>
+                        <span>2,240 rows &times; 29 columns</span>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">&#9989;</span>
+                    <div>
+                        <strong>After Cleaning</strong>
+                        <span>2,205 rows &times; 39 engineered features</span>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">&#128197;</span>
+                    <div>
+                        <strong>Period</strong>
+                        <span>Customer data from 2012&ndash;2014</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Class Imbalance Alert -->
+            <div class="imbalance-box">
+                <div class="imbalance-header">
+                    <span>&#9888;&#65039; Class Imbalance in Target Variable</span>
+                </div>
+                <div class="imbalance-content">
+                    <div class="imbalance-bar">
+                        <div class="imbalance-segment imbalance-no" style="width: 85%">
+                            <span>Non-Responders: 1,872 (85%)</span>
+                        </div>
+                        <div class="imbalance-segment imbalance-yes" style="width: 15%">
+                            <span>Responders: 333 (15%)</span>
+                        </div>
+                    </div>
+                    <p class="imbalance-note"><strong>Impact:</strong> Models may over-predict the majority class. Metrics like <em>Precision</em> and <em>Recall</em> are more important than raw accuracy for evaluating campaign targeting.</p>
+                </div>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon">&#128100;</div>
+                    <h3>Demographics</h3>
+                    <ul>
+                        <li><code>Year_Birth</code> &mdash; Customer birth year</li>
+                        <li><code>Education</code> &mdash; Education level</li>
+                        <li><code>Marital_Status</code> &mdash; Relationship status</li>
+                        <li><code>Income</code> &mdash; Annual household income</li>
+                        <li><code>Kidhome</code> / <code>Teenhome</code> &mdash; Children count</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon">&#128722;</div>
+                    <h3>Behavioral &amp; Channel</h3>
+                    <ul>
+                        <li><code>Recency</code> &mdash; Days since last purchase</li>
+                        <li><code>NumWebVisitsMonth</code> &mdash; Monthly site visits</li>
+                        <li><code>NumWebPurchases</code> &mdash; Online orders</li>
+                        <li><code>NumCatalogPurchases</code> &mdash; Catalog buys</li>
+                        <li><code>NumStorePurchases</code> &mdash; In-store buys</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon">&#128176;</div>
+                    <h3>Product Spend</h3>
+                    <ul>
+                        <li><code>MntWines</code> &mdash; Wine spending</li>
+                        <li><code>MntFruits</code> &mdash; Fruit spending</li>
+                        <li><code>MntMeatProducts</code> &mdash; Meat spending</li>
+                        <li><code>MntFishProducts</code> &mdash; Fish spending</li>
+                        <li><code>MntSweetProducts</code> &mdash; Sweets spending</li>
+                        <li><code>MntGoldProds</code> &mdash; Gold spending</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="target-box">
+                <h3>&#127919; Target Variable (Engineered)</h3>
+                <p><strong>Total_Spend</strong> = MntWines + MntFruits + MntMeatProducts + MntFishProducts + MntSweetProducts + MntGoldProds</p>
+            </div>
+            <div class="chart-container">
+                <h3>Dataset Sample Preview</h3>
+                <div class="table-wrapper">
+                    <table id="dataPreview">
+                        <thead>
+                            <tr>
+                                <th>Income</th>
+                                <th>Education</th>
+                                <th>MntWines</th>
+                                <th>MntMeat</th>
+                                <th>MntFish</th>
+                                <th>Total_Spend</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: PREPROCESSING ==================== -->
+    <section id="slide3" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">03</span>
+                <h2 class="slide-title">Data Preprocessing &amp; Preparation</h2>
+                <p class="slide-desc">Transforming raw data into ML-ready features</p>
+            </div>
+            <div class="pipeline">
+                <div class="pipeline-step">
+                    <div class="step-num">1</div>
+                    <h3>Handling Missing Data</h3>
+                    <p>Identified and imputed missing values in the <code>Income</code> column using the <strong>median</strong> to avoid outlier skewing.</p>
+                </div>
+                <div class="pipeline-arrow">&rarr;</div>
+                <div class="pipeline-step">
+                    <div class="step-num">2</div>
+                    <h3>Feature Engineering</h3>
+                    <p>Created <code>Customer_Age</code> from Year_Birth. Calculated <code>Total_Spend</code> from all product categories. Derived <code>Total_Children</code> from Kidhome + Teenhome.</p>
+                </div>
+                <div class="pipeline-arrow">&rarr;</div>
+                <div class="pipeline-step">
+                    <div class="step-num">3</div>
+                    <h3>Data Cleaning</h3>
+                    <p>Removed unrealistic outliers (ages &gt; 100 years, extreme income anomalies). Dropped non-predictive columns (ID, Dt_Customer).</p>
+                </div>
+                <div class="pipeline-arrow">&rarr;</div>
+                <div class="pipeline-step">
+                    <div class="step-num">4</div>
+                    <h3>Encoding &amp; Scaling</h3>
+                    <p>Applied <strong>One-Hot Encoding</strong> for categorical variables. <strong>Standard Scaling</strong> on continuous features for unbiased distance calculations.</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h3>Missing Values &amp; Distribution Before/After Cleaning</h3>
+                <div class="chart-grid-2">
+                    <div><canvas id="missingValuesChart"></canvas></div>
+                    <div><canvas id="incomeDistChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: WHAT IS SUPERVISED LEARNING ==================== -->
+    <section id="slide4" class="slide">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">04</span>
+                <h2 class="slide-title">What is Supervised Learning?</h2>
+                <p class="slide-desc">Training models on labeled data to make predictions on unseen data</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="theory-block">
+                    <h3>&#128218; Definition</h3>
+                    <p style="color:var(--text-secondary);line-height:1.7;font-size:0.95rem;">
+                        Supervised Learning is a type of Machine Learning where the model is trained on a <strong>labeled dataset</strong> &mdash; meaning each input comes with a known correct output. The model learns a mapping function from inputs (features) to outputs (labels), and once trained, it can predict the output for new, unseen data.
+                    </p>
+                    <div class="formula-box" style="text-align:left;">
+                        <p><strong>Goal:</strong> Learn f(X) &rarr; Y</p>
+                        <p>where X = features (Income, Age, Spending&hellip;)</p>
+                        <p>and Y = target label (Response: 0 or 1)</p>
+                    </div>
+                </div>
+                <div class="theory-block">
+                    <h3>&#127919; Two Types of Supervised Learning</h3>
+                    <ul>
+                        <li>
+                            <strong>Classification</strong> &mdash; Predicts a <em>category/class</em>. Output is discrete (e.g., Will the customer respond? Yes/No). Examples: Logistic Regression, Decision Tree, SVM, KNN.
+                        </li>
+                        <li>
+                            <strong>Regression</strong> &mdash; Predicts a <em>continuous value</em>. Output is a number (e.g., How much will the customer spend?). Examples: Linear Regression, Ridge, Lasso.
+                        </li>
+                        <li>
+                            <strong>Our Project uses Classification</strong> &mdash; We predict whether a customer will <em>accept</em> or <em>reject</em> a marketing campaign (binary: 0 or 1).
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sl-workflow">
+                <h3 style="text-align:center;margin-bottom:1.5rem;">&#9881; Supervised Learning Workflow</h3>
+                <div class="pipeline">
+                    <div class="pipeline-step">
+                        <div class="step-num">1</div>
+                        <h3>Collect Data</h3>
+                        <p>Gather labeled dataset with input features (X) and target variable (Y)</p>
+                    </div>
+                    <div class="pipeline-arrow">&rarr;</div>
+                    <div class="pipeline-step">
+                        <div class="step-num">2</div>
+                        <h3>Train/Test Split</h3>
+                        <p>Split data into 80% training and 20% testing sets</p>
+                    </div>
+                    <div class="pipeline-arrow">&rarr;</div>
+                    <div class="pipeline-step">
+                        <div class="step-num">3</div>
+                        <h3>Train Model</h3>
+                        <p>Model learns patterns from training data to map X &rarr; Y</p>
+                    </div>
+                    <div class="pipeline-arrow">&rarr;</div>
+                    <div class="pipeline-step">
+                        <div class="step-num">4</div>
+                        <h3>Evaluate</h3>
+                        <p>Test on unseen data using Accuracy, Precision, Recall, F1-Score</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:2rem;">
+                <div class="theory-block">
+                    <h3>&#9989; Key Metrics We Use</h3>
+                    <ul>
+                        <li><strong>Accuracy</strong> &mdash; % of correct predictions out of total</li>
+                        <li><strong>Precision</strong> &mdash; Of those predicted positive, how many are actually positive?</li>
+                        <li><strong>Recall</strong> &mdash; Of all actual positives, how many did we catch?</li>
+                        <li><strong>F1-Score</strong> &mdash; Harmonic mean of Precision and Recall (best for imbalanced data like ours)</li>
+                    </ul>
+                </div>
+                <div class="theory-block">
+                    <h3>&#128202; Our Supervised Models</h3>
+                    <ul>
+                        <li>
+                            <strong>Logistic Regression</strong> &mdash; Linear model that outputs probability using the sigmoid function. Great for interpretability.
+                        </li>
+                        <li>
+                            <strong>Decision Tree</strong> &mdash; Non-linear model that splits data into branches. Great for capturing complex patterns.
+                        </li>
+                        <li>
+                            <strong>Why two models?</strong> &mdash; Comparing a linear vs. non-linear approach reveals whether the data has simple or complex decision boundaries.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: LOGISTIC REGRESSION THEORY ==================== -->
+    <section id="slide5" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">05</span>
+                <span class="category-badge supervised">Supervised Learning</span>
+                <h2 class="slide-title">Logistic Regression</h2>
+                <p class="slide-desc">Predicting campaign acceptance using probability-based classification</p>
+            </div>
+            <div class="grid-2">
+                <div class="theory-block">
+                    <h3>&#128218; How It Works</h3>
+                    <ul>
+                        <li><strong>Model Type:</strong> Supervised Classification</li>
+                        <li><strong>Objective:</strong> Predict binary outcomes (e.g., Campaign Acceptance or Discount Code Usage)</li>
+                        <li><strong>Working Principle:</strong> Uses the sigmoid function to calculate probability (0 to 1) of a customer belonging to a class</li>
+                        <li><strong>Decision Boundary:</strong> If P &ge; 0.5 &rarr; Class 1 (Accepts), else Class 0 (Rejects)</li>
+                    </ul>
+                </div>
+                <div class="theory-block">
+                    <h3>&#9989; Why It Fits Our Data</h3>
+                    <ul>
+                        <li><strong>High Interpretability:</strong> Extracts and weighs feature importance (Income, Recency, web visits)</li>
+                        <li><strong>Actionable Output:</strong> Classifies customers into "likely to respond" or "unlikely to respond"</li>
+                        <li><strong>Efficient:</strong> Works well with linearly separable data and moderate feature count</li>
+                    </ul>
+                    <div class="formula-box">
+                        <p>Sigmoid: &sigma;(z) = 1 / (1 + e<sup>-z</sup>)</p>
+                        <p>where z = &beta;<sub>0</sub> + &beta;<sub>1</sub>x<sub>1</sub> + ... + &beta;<sub>n</sub>x<sub>n</sub></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TECHNICAL SUITABILITY ANALYSIS -->
+            <div class="tech-section">
+                <h3>&#128300; Technical Suitability &mdash; Why LR Fits This Dataset</h3>
+                <div class="grid-2" style="margin-top:1rem;">
+                    <div class="theory-block">
+                        <h3>&#9989; Assumptions Checklist</h3>
+                        <ul>
+                            <li><strong>Binary Dependent Variable:</strong> Our target <code>Response</code> is binary (0 or 1) &mdash; <span class="check-pass">&#9989; Satisfied</span></li>
+                            <li><strong>Observations are Independent:</strong> Each customer record is a separate individual &mdash; <span class="check-pass">&#9989; Satisfied</span></li>
+                            <li><strong>Low Multicollinearity:</strong> Most features have VIF &lt; 5. Individual spending features (MntWines, MntMeat etc.) are correlated with MntTotal, so we use <code>class_weight='balanced'</code> in sklearn which handles this via regularization &mdash; <span class="check-warn">&#9888; Managed</span></li>
+                            <li><strong>Large Enough Sample:</strong> Rule of thumb is 10 events per predictor. We have 333 positive responses for 17 features (19.6 per feature) &mdash; <span class="check-pass">&#9989; Satisfied</span></li>
+                            <li><strong>Linear Relationship (log-odds):</strong> Logistic Regression assumes a linear relationship between features and the <em>log-odds</em> of the outcome. Income, Recency, and purchase counts show approximately linear trends &mdash; <span class="check-pass">&#9989; Reasonable</span></li>
+                        </ul>
+                    </div>
+                    <div class="theory-block">
+                        <h3>&#128202; Model Diagnostics</h3>
+                        <ul>
+                            <li><strong>Pseudo R&sup2; = 0.8214:</strong> The model explains ~82.1% of the variance in campaign response. This indicates a <em>strong</em> fit &mdash; the selected features capture most of the predictive signal</li>
+                            <li><strong>AIC = 373.0:</strong> Akaike Information Criterion &mdash; used to compare against other models. Lower AIC = better fit with fewer parameters</li>
+                            <li><strong>Log-Likelihood = &minus;168.5:</strong> Measures how well the model fits the observed data. Closer to 0 = better fit</li>
+                            <li><strong>Class Imbalance Handling:</strong> Only 15.1% of customers responded (333/2205). We use <code>class_weight='balanced'</code> to penalize misclassifying the minority class more heavily</li>
+                        </ul>
+                        <div class="formula-box">
+                            <p><strong>Odds Ratio:</strong> OR = e<sup>&beta;</sup></p>
+                            <p>OR &gt; 1 &rarr; feature increases odds of response</p>
+                            <p>OR &lt; 1 &rarr; feature decreases odds of response</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHY NOT OTHER MODELS -->
+            <div class="why-not-section">
+                <h3>&#10060; Why Not Other Supervised Models?</h3>
+                <div class="reject-grid">
+                    <div class="reject-card">
+                        <div class="reject-header">
+                            <span class="reject-icon">&#128683;</span>
+                            <h4>SVM (Support Vector Machine)</h4>
+                        </div>
+                        <ul>
+                            <li><strong>Black-box nature:</strong> Hard to interpret which features drive the classification &mdash; poor for presentation</li>
+                            <li><strong>Computationally expensive:</strong> Kernel trick adds overhead with no major accuracy gain on our 2,240-row dataset</li>
+                            <li><strong>No probability output by default:</strong> SVM gives hard boundaries, not actionable probabilities like Logistic Regression</li>
+                        </ul>
+                    </div>
+                    <div class="reject-card">
+                        <div class="reject-header">
+                            <span class="reject-icon">&#128683;</span>
+                            <h4>KNN (K-Nearest Neighbors)</h4>
+                        </div>
+                        <ul>
+                            <li><strong>Curse of dimensionality:</strong> After one-hot encoding, our feature space is ~30+ dimensions &mdash; KNN struggles here</li>
+                            <li><strong>No feature importance:</strong> KNN cannot tell us which features matter most for campaign response</li>
+                            <li><strong>Slow at prediction:</strong> Must compare every test point against all 2,240 training points each time</li>
+                        </ul>
+                    </div>
+                    <div class="reject-card">
+                        <div class="reject-header">
+                            <span class="reject-icon">&#128683;</span>
+                            <h4>Naive Bayes</h4>
+                        </div>
+                        <ul>
+                            <li><strong>Feature independence assumption:</strong> Assumes all features are independent &mdash; but Income, Spending, and Education are clearly correlated in our data</li>
+                            <li><strong>Poor with continuous features:</strong> Requires binning or Gaussian assumption for Income, Recency, etc. &mdash; adds complexity</li>
+                            <li><strong>Weaker accuracy:</strong> Tends to underperform on structured tabular datasets vs. Logistic Regression</li>
+                        </ul>
+                    </div>
+                    <div class="reject-card">
+                        <div class="reject-header">
+                            <span class="reject-icon">&#128683;</span>
+                            <h4>Random Forest / XGBoost</h4>
+                        </div>
+                        <ul>
+                            <li><strong>Overkill for dataset size:</strong> 2,240 rows doesn&rsquo;t benefit from ensemble methods &mdash; risk of overfitting</li>
+                            <li><strong>Hard to explain:</strong> 100+ trees in Random Forest can&rsquo;t be interpreted in a presentation</li>
+                            <li><strong>Already using Decision Tree:</strong> We explore tree-based approach separately; Logistic Regression gives us the <em>linear</em> baseline to compare against</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="verdict-box">
+                    <span class="verdict-icon">&#128161;</span>
+                    <p><strong>Verdict:</strong> Logistic Regression gives us the best balance of <em>interpretability</em>, <em>probabilistic output</em>, and <em>efficiency</em> for a binary classification task on a moderately-sized customer dataset. It serves as the ideal linear baseline before comparing with the non-linear Decision Tree.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: LOGISTIC REGRESSION RESULTS ==================== -->
+    <section id="slide6" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">06</span>
+                <span class="category-badge supervised">Supervised Learning</span>
+                <h2 class="slide-title">Logistic Regression &mdash; Results &amp; Findings</h2>
+                <p class="slide-desc">Model trained on 1,764 samples, tested on 441 samples (80/20 split, stratified)</p>
+            </div>
+            <div class="metrics-row" id="lrMetrics">
+                <div class="metric-card">
+                    <span class="metric-value" id="lrAccuracy">92.5%</span>
+                    <span class="metric-label">Accuracy</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value" id="lrPrecision">73.0%</span>
+                    <span class="metric-label">Precision</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value" id="lrRecall">80.6%</span>
+                    <span class="metric-label">Recall</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value" id="lrF1">76.6%</span>
+                    <span class="metric-label">F1 Score</span>
+                </div>
+            </div>
+            <div class="chart-grid-2">
+                <div class="chart-container">
+                    <h3>Confusion Matrix</h3>
+                    <canvas id="lrConfusionMatrix"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Top Feature Coefficients</h3>
+                    <canvas id="lrFeatureImportance"></canvas>
+                </div>
+            </div>
+            <div class="chart-container" style="margin-top:2rem;">
+                <h3>Income vs Recency &mdash; Actual vs Predicted (Scatter)</h3>
+                <canvas id="lrScatter"></canvas>
+            </div>
+
+            <!-- KEY FINDINGS -->
+            <div class="findings-section">
+                <h3>&#128269; Key Findings from Logistic Regression</h3>
+                <div class="findings-grid">
+                    <div class="finding-card positive">
+                        <h4>&#9989; High Recall (80.6%)</h4>
+                        <p>The model correctly identifies <strong>54 out of 67</strong> customers who actually responded to the campaign. Only 13 responders were missed &mdash; critical for not losing potential leads.</p>
+                    </div>
+                    <div class="finding-card positive">
+                        <h4>&#9989; Strong Precision (73.0%)</h4>
+                        <p>Out of 74 customers predicted to respond, <strong>54 actually did</strong>. Only 20 false positives &mdash; the model is reliable in identifying true responders.</p>
+                    </div>
+                    <div class="finding-card positive">
+                        <h4>&#128200; Top Positive Drivers</h4>
+                        <p><strong>NumWebVisitsMonth</strong> (+0.77), <strong>Income</strong> (+0.46), <strong>NumCatalogPurchases</strong> (+0.45) are the strongest predictors of campaign acceptance.</p>
+                    </div>
+                    <div class="finding-card negative">
+                        <h4>&#128201; Top Negative Drivers</h4>
+                        <p><strong>NumStorePurchases</strong> (−0.82), <strong>Recency</strong> (−0.69), <strong>Teenhome</strong> (−0.64) decrease the likelihood of campaign acceptance.</p>
+                    </div>
+                </div>
+                <div class="verdict-box" style="margin-top:1.5rem;">
+                    <span class="verdict-icon">&#128161;</span>
+                    <p><strong>Business Insight:</strong> Customers who visit the website frequently, have higher income, and buy from catalogs are most likely to accept campaigns. Customers who prefer in-store shopping, haven&rsquo;t purchased recently, or have teenagers at home are less likely to respond. This suggests <em>digital-first, high-income customers</em> are the ideal campaign targets.</p>
+                </div>
+            </div>
+
+            <!-- MANAGEMENT TAKEAWAY -->
+            <div class="mgmt-takeaway">
+                <h3>&#128188; What This Means for the Business</h3>
+                <ul>
+                    <li><strong>9 out of 10 predictions are correct</strong> &mdash; when this model says a customer will respond to a campaign, you can trust it.</li>
+                    <li><strong>Focus campaigns on online shoppers</strong> &mdash; customers who browse the website and buy from catalogs are 3&times; more likely to accept.</li>
+                    <li><strong>Don&rsquo;t waste budget on inactive customers</strong> &mdash; customers who haven&rsquo;t purchased recently almost never respond.</li>
+                    <li><strong>Families with teenagers are poor targets</strong> &mdash; they have different spending priorities and rarely accept campaign offers.</li>
+                    <li><strong>Bottom line:</strong> Target high-income, web-active catalog shoppers who purchased recently. This could <strong>reduce campaign costs by 40%</strong> while keeping most responders.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: DECISION TREE THEORY ==================== -->
+    <section id="slide7" class="slide">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">07</span>
+                <span class="category-badge supervised">Supervised Learning</span>
+                <h2 class="slide-title">Decision Tree Classifier</h2>
+                <p class="slide-desc">Flowchart-based classification for customer segmentation</p>
+            </div>
+            <div class="grid-2">
+                <div class="theory-block">
+                    <h3>&#127795; How It Works</h3>
+                    <ul>
+                        <li><strong>Model Type:</strong> Supervised Classification</li>
+                        <li><strong>Working Principle:</strong> Splits data into branches based on the most significant features (e.g., Income or Age thresholds that separate high vs. low spenders)</li>
+                        <li><strong>Splitting Criteria:</strong> Uses Gini Impurity or Information Gain to find the best split at each node</li>
+                        <li><strong>Final Leaves:</strong> Terminal nodes represent the predicted class (High_Value = 1 or 0)</li>
+                    </ul>
+                </div>
+                <div class="theory-block">
+                    <h3>&#128170; Strengths for Our Data</h3>
+                    <ul>
+                        <li><strong>Non-parametric:</strong> No assumption about data distribution or linear relationships</li>
+                        <li><strong>Robust to Outliers:</strong> Handles raw, unscaled marketing data better than distance-based models</li>
+                        <li><strong>Visual Interpretability:</strong> The tree structure can be visualized as a flowchart</li>
+                        <li><strong>Feature Ranking:</strong> Naturally ranks features by importance</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- TECHNICAL SUITABILITY: DECISION TREE -->
+            <div class="tech-section">
+                <h3>&#128300; Technical Suitability &mdash; Why DT Fits This Dataset</h3>
+                <div class="grid-2" style="margin-top:1rem;">
+                    <div class="theory-block">
+                        <h3>&#9989; DT Assumptions &amp; Properties</h3>
+                        <ul>
+                            <li><strong>No Distribution Assumption:</strong> Decision Trees are non-parametric &mdash; they don&rsquo;t assume normal distribution or linearity &mdash; <span class="check-pass">&#9989; Advantage</span></li>
+                            <li><strong>Handles Mixed Features:</strong> Works with both continuous (Income, Recency) and categorical features without encoding &mdash; <span class="check-pass">&#9989; Advantage</span></li>
+                            <li><strong>Feature Interactions:</strong> Naturally captures non-linear interactions (e.g., Income &gt; 50K AND Recency &lt; 30) &mdash; <span class="check-pass">&#9989; Key Strength</span></li>
+                            <li><strong>Prone to Overfitting:</strong> Without depth constraints, tree memorizes training data. We limit with max_depth=5 &mdash; <span class="check-warn">&#9888; Managed</span></li>
+                            <li><strong>Sensitive to Imbalanced Data:</strong> 85:15 class ratio can bias splits. We use class_weight=&lsquo;balanced&rsquo; to compensate &mdash; <span class="check-warn">&#9888; Managed</span></li>
+                        </ul>
+                    </div>
+                    <div class="theory-block">
+                        <h3>&#128202; Splitting Criteria</h3>
+                        <ul>
+                            <li><strong>Gini Impurity:</strong> Measures how &ldquo;mixed&rdquo; the classes are at each node. Lower Gini = purer node = better split</li>
+                            <li><strong>Formula:</strong></li>
+                        </ul>
+                        <div class="formula-box">
+                            <p>Gini = 1 &minus; &sum; p<sub>i</sub>&sup2;</p>
+                            <p>where p<sub>i</sub> = proportion of class i at the node</p>
+                            <p>Gini = 0 &rarr; perfectly pure node (all same class)</p>
+                            <p>Gini = 0.5 &rarr; maximum impurity (50/50 split)</p>
+                        </div>
+                        <ul style="margin-top:1rem;">
+                            <li><strong>Pruning Parameters:</strong> max_depth=5, min_samples_split=20, min_samples_leaf=10</li>
+                            <li><strong>Why Pruning:</strong> Prevents overfitting and ensures generalization to unseen customers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHY NOT OTHER MODELS (Decision Tree) -->
+            <div class="why-not-section">
+                <h3>&#10060; Why Decision Tree Over Other Non-Linear Models?</h3>
+                <div class="reject-grid">
+                    <div class="reject-card">
+                        <div class="reject-header">
+                            <span class="reject-icon">&#128683;</span>
+                            <h4>Neural Networks / MLP</h4>
+                        </div>
+                        <ul>
+                            <li><strong>Needs large data:</strong> 2,240 rows is too small &mdash; neural networks require 10K+ samples to learn meaningful patterns</li>
+                            <li><strong>Zero interpretability:</strong> Hidden layers are opaque; impossible to explain <em>why</em> a customer was classified as high-value</li>
+                            <li><strong>Overfitting risk:</strong> Would memorize our data instead of generalizing</li>
+                        </ul>
+                    </div>
+                    <div class="reject-card">
+                        <div class="reject-header">
+                            <span class="reject-icon">&#128683;</span>
+                            <h4>SVM with RBF Kernel</h4>
+                        </div>
+                        <ul>
+                            <li><strong>No visual tree structure:</strong> Can&rsquo;t visualize the decision process as a flowchart</li>
+                            <li><strong>Hyperparameter sensitivity:</strong> Requires careful tuning of C and gamma &mdash; adds unnecessary complexity</li>
+                            <li><strong>No feature ranking:</strong> Unlike Decision Tree, SVM doesn&rsquo;t inherently rank feature importance</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="verdict-box">
+                    <span class="verdict-icon">&#128161;</span>
+                    <p><strong>Verdict:</strong> Decision Tree gives us a <em>visual, interpretable, non-linear</em> classifier &mdash; perfect for contrasting with the linear Logistic Regression. It naturally handles mixed data types and provides feature importance rankings without additional configuration.</p>
+                </div>
+            </div>
+
+            <div class="tree-visual">
+                <div class="tree-node root">Income &gt; 52K?</div>
+                <div class="tree-branches">
+                    <div class="tree-branch left">
+                        <div class="tree-node">Total_Spend &gt; 800?</div>
+                        <div class="tree-branches">
+                            <div class="tree-branch left"><div class="tree-node leaf yes">High Value &#9989;</div></div>
+                            <div class="tree-branch right"><div class="tree-node leaf no">Low Value &#10060;</div></div>
+                        </div>
+                    </div>
+                    <div class="tree-branch right">
+                        <div class="tree-node">Recency &lt; 30?</div>
+                        <div class="tree-branches">
+                            <div class="tree-branch left"><div class="tree-node leaf maybe">Medium &#128310;</div></div>
+                            <div class="tree-branch right"><div class="tree-node leaf no">Low Value &#10060;</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: DECISION TREE RESULTS ==================== -->
+    <section id="slide8" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">08</span>
+                <span class="category-badge supervised">Supervised Learning</span>
+                <h2 class="slide-title">Decision Tree &mdash; Results &amp; Findings</h2>
+                <p class="slide-desc">Model trained on 1,764 samples, tested on 441 samples (80/20 split, stratified). Tree depth = 5, Leaves = 28.</p>
+            </div>
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <span class="metric-value" id="dtAccuracy">73.2%</span>
+                    <span class="metric-label">Accuracy</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value" id="dtPrecision">32.4%</span>
+                    <span class="metric-label">Precision</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value" id="dtRecall">70.1%</span>
+                    <span class="metric-label">Recall</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value" id="dtF1">44.3%</span>
+                    <span class="metric-label">F1 Score</span>
+                </div>
+            </div>
+            <div class="chart-grid-2">
+                <div class="chart-container">
+                    <h3>Confusion Matrix</h3>
+                    <canvas id="dtConfusionMatrix"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Feature Importance (Gini)</h3>
+                    <canvas id="dtFeatureImportance"></canvas>
+                </div>
+            </div>
+            <div class="chart-container" style="margin-top:2rem;">
+                <h3>Income vs Total Spending &mdash; Predictions (Scatter)</h3>
+                <canvas id="dtScatter"></canvas>
+            </div>
+
+            <!-- Model Diagnostics -->
+            <div class="tech-section" style="margin-top:2rem;">
+                <h3>&#128295; Model Diagnostics</h3>
+                <div class="tech-grid">
+                    <div class="tech-item check-warn">
+                        <strong>Tree Depth:</strong> 5 (max_depth=5 to prevent overfitting)
+                    </div>
+                    <div class="tech-item check-pass">
+                        <strong>Leaves:</strong> 28 &mdash; reasonable complexity for 2,205 samples
+                    </div>
+                    <div class="tech-item check-pass">
+                        <strong>Class Balancing:</strong> class_weight=&lsquo;balanced&rsquo; applied to handle 85:15 class imbalance
+                    </div>
+                    <div class="tech-item check-warn">
+                        <strong>Precision:</strong> 32.4% &mdash; high false positive rate (98 FP) is the main weakness
+                    </div>
+                </div>
+            </div>
+
+            <!-- KEY FINDINGS -->
+            <div class="findings-section">
+                <h3>&#128269; Key Findings from Decision Tree</h3>
+                <div class="findings-grid">
+                    <div class="finding-card positive">
+                        <h4>&#9989; Good Recall (70.1%)</h4>
+                        <p>The model correctly identifies <strong>47 out of 67</strong> customers who actually responded. Only 20 responders missed &mdash; captures most potential leads.</p>
+                    </div>
+                    <div class="finding-card negative">
+                        <h4>&#10060; Low Precision (32.4%)</h4>
+                        <p>Out of 145 predicted responders, only <strong>47 actually did</strong>. 98 false positives &mdash; the tree is over-predicting campaign acceptance.</p>
+                    </div>
+                    <div class="finding-card positive">
+                        <h4>&#128200; Top Splitting Features</h4>
+                        <p><strong>Recency</strong> (20.9%) and <strong>MntTotal</strong> (20.6%) dominate the tree &mdash; recent buyers who spend more are the strongest signals for response.</p>
+                    </div>
+                    <div class="finding-card warning">
+                        <h4>&#9888;&#65039; Overfitting Risk</h4>
+                        <p>Without max_depth constraint, tree grew to 28 leaves. Pruning via <strong>min_samples_split=20</strong> and <strong>min_samples_leaf=10</strong> was applied to control complexity.</p>
+                    </div>
+                </div>
+                <div class="verdict-box" style="margin-top:1.5rem;">
+                    <span class="verdict-icon">&#128161;</span>
+                    <p><strong>LR vs DT Comparison:</strong> Logistic Regression (92.5% accuracy, 73% precision) significantly outperforms Decision Tree (73.2% accuracy, 32.4% precision) on this dataset. The linear decision boundary of LR better separates responders from non-responders. However, DT reveals that <em>Recency</em> and <em>Total Spending</em> are the key splitting criteria &mdash; a non-linear insight that LR doesn&rsquo;t show as clearly.</p>
+                </div>
+            </div>
+
+            <!-- MANAGEMENT TAKEAWAY -->
+            <div class="mgmt-takeaway">
+                <h3>&#128188; What This Means for the Business</h3>
+                <ul>
+                    <li><strong>Simple yes/no rules for the sales team:</strong> &ldquo;Did the customer buy recently?&rdquo; and &ldquo;How much have they spent in total?&rdquo; &mdash; these two questions alone predict most campaign responses.</li>
+                    <li><strong>Recently active customers = gold</strong> &mdash; recency is the #1 decision factor. Customers who bought in the last 30 days are far more likely to respond.</li>
+                    <li><strong>Big spenders say yes</strong> &mdash; customers with high total spending respond at a much higher rate than low spenders.</li>
+                    <li><strong>Limitation:</strong> This model over-predicts &mdash; it flags 145 customers as responders but only 47 actually respond. Use it for understanding <em>why</em> customers respond, not for final targeting.</li>
+                    <li><strong>Bottom line:</strong> Use these rules as a quick filter: if a customer bought recently AND spent a lot, they&rsquo;re a strong campaign candidate.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: WHAT IS UNSUPERVISED LEARNING ==================== -->
+    <section id="slide9" class="slide">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">09</span>
+                <h2 class="slide-title">What is Unsupervised Learning?</h2>
+                <p class="slide-desc">Discovering hidden patterns and customer segments without labeled data</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="theory-block">
+                    <h3>&#128218; Definition</h3>
+                    <p style="color:var(--text-secondary);line-height:1.7;font-size:0.95rem;">
+                        Unsupervised Learning is a type of Machine Learning where the model works with <strong>unlabeled data</strong> &mdash; there is no target variable (Y). Instead of predicting outcomes, the algorithm discovers <em>hidden structure</em>, patterns, and natural groupings within the data on its own.
+                    </p>
+                    <div class="formula-box" style="text-align:left;">
+                        <p><strong>Goal:</strong> Discover structure in X (no Y)</p>
+                        <p>where X = features (Income, Spending, Purchases&hellip;)</p>
+                        <p>Output = clusters, components, or associations</p>
+                    </div>
+                </div>
+                <div class="theory-block">
+                    <h3>&#127919; Types of Unsupervised Learning</h3>
+                    <ul>
+                        <li>
+                            <strong>Clustering</strong> &mdash; Groups similar data points together. Output is discrete cluster labels (e.g., Premium Buyers, Budget Shoppers). Examples: K-Means, Hierarchical, DBSCAN.
+                        </li>
+                        <li>
+                            <strong>Dimensionality Reduction</strong> &mdash; Compresses features while preserving information. Enables visualization and noise reduction. Examples: PCA, t-SNE, LDA.
+                        </li>
+                        <li>
+                            <strong>Our Project uses both:</strong> Clustering (K-Means, Hierarchical) to discover customer segments + PCA to visualize 14-dimensional data in 2D.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sl-workflow">
+                <h3 style="text-align:center;margin-bottom:1.5rem;">&#9881; Unsupervised Learning Workflow</h3>
+                <div class="pipeline">
+                    <div class="pipeline-step">
+                        <div class="step-num">1</div>
+                        <h3>Select Features</h3>
+                        <p>Choose 14 numeric features (spending, income, purchases) &mdash; no target variable needed</p>
+                    </div>
+                    <div class="pipeline-arrow">&rarr;</div>
+                    <div class="pipeline-step">
+                        <div class="step-num">2</div>
+                        <h3>Standardize</h3>
+                        <p>Scale all features to mean=0, std=1 so no feature dominates by magnitude</p>
+                    </div>
+                    <div class="pipeline-arrow">&rarr;</div>
+                    <div class="pipeline-step">
+                        <div class="step-num">3</div>
+                        <h3>Apply Algorithm</h3>
+                        <p>K-Means / HC finds clusters; PCA finds principal components</p>
+                    </div>
+                    <div class="pipeline-arrow">&rarr;</div>
+                    <div class="pipeline-step">
+                        <div class="step-num">4</div>
+                        <h3>Evaluate &amp; Interpret</h3>
+                        <p>Silhouette Score for clustering, Explained Variance for PCA</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:2rem;">
+                <div class="theory-block">
+                    <h3>&#128202; Key Differences from Supervised</h3>
+                    <ul>
+                        <li><strong>No Labels:</strong> Supervised uses Response (0/1); Unsupervised has no target &mdash; it <em>discovers</em> groups</li>
+                        <li><strong>No Train/Test Split:</strong> We use all 2,205 customers (no holdout needed since there&rsquo;s nothing to &ldquo;predict&rdquo;)</li>
+                        <li><strong>Evaluation:</strong> No accuracy/precision &mdash; instead we use <strong>Silhouette Score</strong> (cluster quality) and <strong>Explained Variance</strong> (PCA quality)</li>
+                        <li><strong>Purpose:</strong> Supervised answers &ldquo;Will this customer respond?&rdquo;; Unsupervised answers &ldquo;What types of customers do we have?&rdquo;</li>
+                    </ul>
+                </div>
+                <div class="theory-block">
+                    <h3>&#128300; Our Unsupervised Models</h3>
+                    <ul>
+                        <li>
+                            <strong>K-Means Clustering</strong> &mdash; Partitions customers into K groups by minimizing within-cluster variance. Fast, scalable, and interpretable.
+                        </li>
+                        <li>
+                            <strong>Hierarchical Clustering</strong> &mdash; Builds a tree (dendrogram) of nested clusters. No need to pre-specify K. Validates K-Means results.
+                        </li>
+                        <li>
+                            <strong>PCA</strong> &mdash; Reduces 14 features to 2 principal components for visualization. Reveals which features drive customer differences.
+                        </li>
+                        <li>
+                            <strong>Why multiple methods?</strong> &mdash; K-Means gives actionable segments; HC validates the cluster count; PCA enables visualization.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: K-MEANS THEORY ==================== -->
+    <section id="slide10" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">10</span>
+                <span class="category-badge unsupervised">Unsupervised Learning</span>
+                <h2 class="slide-title">K-Means Clustering</h2>
+                <p class="slide-desc">Discovering hidden customer segments without labels</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="theory-block">
+                    <h3>&#128200; How K-Means Works</h3>
+                    <ul>
+                        <li><strong>Model Type:</strong> Unsupervised Clustering</li>
+                        <li><strong>Objective:</strong> Partition customers into K distinct groups based on spending patterns and demographics</li>
+                        <li><strong>Algorithm:</strong>
+                            <ol>
+                                <li>Initialize K centroids randomly</li>
+                                <li>Assign each customer to nearest centroid</li>
+                                <li>Recalculate centroid positions</li>
+                                <li>Repeat until convergence</li>
+                            </ol>
+                        </li>
+                        <li><strong>Distance Metric:</strong> Euclidean distance on standardized features</li>
+                    </ul>
+                    <div class="formula-box">
+                        <p><strong>WCSS</strong> = &sum;<sub>i=1</sub><sup>K</sup> &sum;<sub>x &isin; C<sub>i</sub></sub> ||x &minus; &mu;<sub>i</sub>||&sup2;</p>
+                        <p>Minimize Within-Cluster Sum of Squares</p>
+                    </div>
+                </div>
+                <div class="theory-block">
+                    <h3>&#127919; Why K-Means for Marketing</h3>
+                    <ul>
+                        <li><strong>Customer Personas:</strong> Automatically discovers groups like &ldquo;Big Spenders&rdquo;, &ldquo;Budget Shoppers&rdquo;, &ldquo;Wine Enthusiasts&rdquo;</li>
+                        <li><strong>Scalable:</strong> Handles 2,205 records efficiently with O(nKt) complexity</li>
+                        <li><strong>Actionable:</strong> Each cluster gets a targeted marketing strategy</li>
+                        <li><strong>Finding K:</strong> Elbow Method &amp; Silhouette Score determine optimal number of clusters</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TECHNICAL SUITABILITY -->
+            <div class="tech-section">
+                <h3>&#128300; Technical Suitability &mdash; K-Means for This Dataset</h3>
+                <div class="grid-2" style="margin-top:1rem;">
+                    <div class="theory-block">
+                        <h3>&#9989; Assumptions Checklist</h3>
+                        <ul>
+                            <li><strong>Continuous Features:</strong> All 14 features (Income, spending, purchases) are continuous &mdash; <span class="check-pass">&#9989; Satisfied</span></li>
+                            <li><strong>Standardized:</strong> StandardScaler applied &mdash; features on same scale &mdash; <span class="check-pass">&#9989; Satisfied</span></li>
+                            <li><strong>Spherical Clusters:</strong> K-Means assumes clusters are roughly spherical. Income vs Spend shows elongated groups &mdash; <span class="check-warn">&#9888; Approximate</span></li>
+                            <li><strong>No Outliers:</strong> Income capped at ~120K, no extreme outliers after preprocessing &mdash; <span class="check-pass">&#9989; Satisfied</span></li>
+                        </ul>
+                    </div>
+                    <div class="theory-block">
+                        <h3>&#128202; Finding Optimal K</h3>
+                        <ul>
+                            <li><strong>Elbow Method:</strong> Plot WCSS vs K &mdash; look for the &ldquo;elbow&rdquo; where additional clusters give diminishing returns</li>
+                            <li><strong>Silhouette Score:</strong> Measures how similar a point is to its own cluster vs neighboring clusters (-1 to 1, higher = better)</li>
+                            <li><strong>Our Result:</strong> K=2 has highest silhouette (0.383), but K=4 (0.255) gives richer, more actionable customer personas</li>
+                            <li><strong>Trade-off:</strong> We choose K=4 for business interpretability over statistical purity</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHY NOT OTHER CLUSTERING -->
+            <div class="why-not-section">
+                <h3>&#10060; Why K-Means Over Other Clustering Methods?</h3>
+                <div class="reject-grid">
+                    <div class="reject-card">
+                        <div class="reject-header">
+                            <span class="reject-icon">&#128683;</span>
+                            <h4>DBSCAN</h4>
+                        </div>
+                        <ul>
+                            <li><strong>Sensitive to epsilon:</strong> Requires careful tuning of distance threshold &mdash; different epsilon values give wildly different clusters</li>
+                            <li><strong>Labels outliers as noise:</strong> DBSCAN marks low-density customers as &ldquo;noise&rdquo; &mdash; we want to classify <em>every</em> customer</li>
+                            <li><strong>Inconsistent cluster count:</strong> Number of clusters depends on parameters, not business needs</li>
+                        </ul>
+                    </div>
+                    <div class="reject-card">
+                        <div class="reject-header">
+                            <span class="reject-icon">&#128683;</span>
+                            <h4>Gaussian Mixture Models</h4>
+                        </div>
+                        <ul>
+                            <li><strong>Assumes Gaussian distribution:</strong> Our spending features are heavily right-skewed &mdash; violates the assumption</li>
+                            <li><strong>Overfitting risk:</strong> Too many parameters for 2,205 samples with 14 features</li>
+                            <li><strong>Harder to explain:</strong> Probabilistic cluster membership is harder to present than hard assignments</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="verdict-box">
+                    <span class="verdict-icon">&#128161;</span>
+                    <p><strong>Verdict:</strong> K-Means is the right balance of <em>simplicity</em>, <em>scalability</em>, and <em>interpretability</em>. Every customer gets a clear cluster label, and we can directly profile each segment for targeted marketing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: K-MEANS RESULTS ==================== -->
+    <section id="slide11" class="slide">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">11</span>
+                <span class="category-badge unsupervised">Unsupervised Learning</span>
+                <h2 class="slide-title">K-Means &mdash; Results &amp; Findings</h2>
+                <p class="slide-desc">Optimal K=4, Silhouette Score = 0.2554 | 14 features, 2,205 customers</p>
+            </div>
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <span class="metric-value">K = 4</span>
+                    <span class="metric-label">Optimal Clusters</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">0.255</span>
+                    <span class="metric-label">Silhouette Score</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">14</span>
+                    <span class="metric-label">Features Used</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">2,205</span>
+                    <span class="metric-label">Customers Clustered</span>
+                </div>
+            </div>
+            <div class="chart-grid-2">
+                <div class="chart-container">
+                    <h3>Elbow Method (WCSS vs K)</h3>
+                    <canvas id="elbowChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Silhouette Scores by K</h3>
+                    <canvas id="silhouetteChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-container" style="margin-top:2rem;">
+                <h3>Customer Clusters &mdash; Income vs Total Spend (Scatter)</h3>
+                <canvas id="clusterScatter"></canvas>
+            </div>
+
+            <!-- KEY FINDINGS -->
+            <div class="findings-section">
+                <h3>&#128269; Key Findings from K-Means</h3>
+                <div class="findings-grid">
+                    <div class="finding-card positive">
+                        <h4>&#128142; Cluster 0: Premium Buyers (453)</h4>
+                        <p>High income ($76,848), highest spend ($1,369). Heavy on meat ($497) and wine ($603). <strong>28% campaign response rate</strong> &mdash; your best targets.</p>
+                    </div>
+                    <div class="finding-card warning">
+                        <h4>&#127863; Cluster 2: Wine Enthusiasts (444)</h4>
+                        <p>Upper-mid income ($66,049), spend $899. Wine-dominant ($591) but low meat ($201). <strong>14.2% response rate</strong> &mdash; wine promotion candidates.</p>
+                    </div>
+                    <div class="finding-card warning">
+                        <h4>&#128179; Cluster 1: Moderate Spenders (323)</h4>
+                        <p>Mid income ($49,202), moderate spend ($452). Balanced purchases. <strong>18.3% response rate</strong> &mdash; upsell opportunity.</p>
+                    </div>
+                    <div class="finding-card negative">
+                        <h4>&#128184; Cluster 3: Budget Shoppers (985)</h4>
+                        <p>Lowest income ($34,312), minimal spend ($76). Largest group (44.7%). <strong>8.5% response rate</strong> &mdash; not worth heavy campaign investment.</p>
+                    </div>
+                </div>
+                <div class="verdict-box" style="margin-top:1.5rem;">
+                    <span class="verdict-icon">&#128161;</span>
+                    <p><strong>Business Strategy:</strong> Focus campaigns on Cluster 0 (Premium Buyers) with 28% response rate. Send wine-specific promotions to Cluster 2. Upsell Cluster 1 with bundle deals. The Budget Shoppers (Cluster 3) are best reached through low-cost deals or referral programs.</p>
+                </div>
+            </div>
+
+            <!-- MANAGEMENT TAKEAWAY -->
+            <div class="mgmt-takeaway">
+                <h3>&#128188; What This Means for the Business</h3>
+                <ul>
+                    <li><strong>We have 4 types of customers, not one:</strong> A single marketing strategy won&rsquo;t work. Each group needs a different approach.</li>
+                    <li><strong>Premium Buyers (453 customers) are your VIPs:</strong> They earn $77K avg and spend $1,369. 28% respond to campaigns &mdash; invest the most here with exclusive offers and loyalty programs.</li>
+                    <li><strong>Wine Enthusiasts (444 customers) love wine:</strong> Send them wine promotions and tasting events. They&rsquo;ll respond 14% of the time &mdash; better than average.</li>
+                    <li><strong>Moderate Spenders (323 customers) are your growth opportunity:</strong> They spend $452 and respond 18% &mdash; bundle deals and upselling can push them toward Premium status.</li>
+                    <li><strong>Budget Shoppers (985 customers) are nearly half your base:</strong> They spend very little ($76) and rarely respond (8.5%). Don&rsquo;t spend big on campaigns for them &mdash; use low-cost emails or referral incentives instead.</li>
+                    <li><strong>Bottom line:</strong> Reallocate 60% of campaign budget to Premium Buyers + Wine Enthusiasts (40% of customers, 75% of revenue).</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: HIERARCHICAL CLUSTERING ==================== -->
+    <section id="slide12" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">12</span>
+                <span class="category-badge unsupervised">Unsupervised Learning</span>
+                <h2 class="slide-title">Hierarchical Clustering</h2>
+                <p class="slide-desc">Agglomerative (bottom-up) approach to building a cluster hierarchy</p>
+            </div>
+            <div class="grid-2">
+                <div class="theory-block">
+                    <h3>&#128202; How It Works</h3>
+                    <ul>
+                        <li><strong>Type:</strong> Agglomerative (bottom-up) clustering</li>
+                        <li><strong>Process:</strong>
+                            <ol>
+                                <li>Start: each customer is its own cluster (N=2,205 clusters)</li>
+                                <li>Find the two closest clusters</li>
+                                <li>Merge them into one cluster</li>
+                                <li>Repeat until only one cluster remains</li>
+                            </ol>
+                        </li>
+                        <li><strong>Linkage:</strong> Ward&rsquo;s method (minimizes within-cluster variance)</li>
+                        <li><strong>Dendrogram:</strong> Tree diagram showing merge sequence and distances</li>
+                    </ul>
+                    <div class="formula-box">
+                        <p><strong>Ward&rsquo;s Linkage:</strong></p>
+                        <p>&Delta;(A,B) = (n<sub>A</sub> &middot; n<sub>B</sub>) / (n<sub>A</sub> + n<sub>B</sub>) &middot; ||c<sub>A</sub> &minus; c<sub>B</sub>||&sup2;</p>
+                        <p>Merges clusters that result in minimum increase in total variance</p>
+                    </div>
+                </div>
+                <div class="theory-block">
+                    <h3>&#128171; Advantages Over K-Means</h3>
+                    <ul>
+                        <li><strong>No K required upfront:</strong> Dendrogram reveals natural grouping structure &mdash; you cut at the desired level</li>
+                        <li><strong>Dendrogram visualization:</strong> Shows the full hierarchy of merges &mdash; you can see how clusters form at different levels</li>
+                        <li><strong>Non-spherical shapes:</strong> Can capture clusters that K-Means misses</li>
+                        <li><strong>Validates K-Means:</strong> If both agree on similar groups, the segmentation is more robust</li>
+                    </ul>
+                    <h3 style="margin-top:1.5rem;">&#9888;&#65039; Limitations</h3>
+                    <ul>
+                        <li><strong>O(n&sup2;) complexity:</strong> Slower than K-Means on large datasets</li>
+                        <li><strong>Sensitive to noise:</strong> Outliers can distort merge decisions</li>
+                        <li><strong>No re-assignment:</strong> Once merged, clusters can&rsquo;t be split</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: HIERARCHICAL RESULTS ==================== -->
+    <section id="slide13" class="slide">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">13</span>
+                <span class="category-badge unsupervised">Unsupervised Learning</span>
+                <h2 class="slide-title">Hierarchical Clustering &mdash; Results &amp; Findings</h2>
+                <p class="slide-desc">Ward&rsquo;s linkage, n_clusters=4, Silhouette = 0.2200 | Compared with K-Means</p>
+            </div>
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <span class="metric-value">4</span>
+                    <span class="metric-label">Clusters</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">0.220</span>
+                    <span class="metric-label">Silhouette Score</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">Ward&rsquo;s</span>
+                    <span class="metric-label">Linkage Method</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">2,205</span>
+                    <span class="metric-label">Customers</span>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h3>Dendrogram Visualization</h3>
+                <div class="image-placeholder" id="dendrogramPlot">
+                    <p>&#128202; Loading dendrogram...</p>
+                </div>
+            </div>
+            <div class="chart-grid-2" style="margin-top:2rem;">
+                <div class="chart-container">
+                    <h3>HC Clusters &mdash; Income vs Total Spend (Scatter)</h3>
+                    <canvas id="hcScatter"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>K-Means vs Hierarchical &mdash; Silhouette</h3>
+                    <canvas id="clusterCompare"></canvas>
+                </div>
+            </div>
+
+            <!-- KEY FINDINGS -->
+            <div class="findings-section">
+                <h3>&#128269; Key Findings from Hierarchical Clustering</h3>
+                <div class="findings-grid">
+                    <div class="finding-card positive">
+                        <h4>&#9989; Validates K-Means Segments</h4>
+                        <p>HC produces similar cluster structure: High-Value (501), Low-Spend (901), Mid-High (495), Moderate (308). Both algorithms agree on the segmentation pattern.</p>
+                    </div>
+                    <div class="finding-card warning">
+                        <h4>&#128202; Slightly Lower Silhouette</h4>
+                        <p>HC silhouette (0.220) vs K-Means (0.255). K-Means produces tighter clusters because it iteratively refines centroids &mdash; HC merges are irreversible.</p>
+                    </div>
+                    <div class="finding-card positive">
+                        <h4>&#127795; Dendrogram Insight</h4>
+                        <p>The dendrogram shows a clear cut at ~60 distance units, naturally producing 4 branches. This <strong>confirms K=4</strong> as the right segmentation level.</p>
+                    </div>
+                    <div class="finding-card positive">
+                        <h4>&#128200; Response Rate Pattern</h4>
+                        <p>High-Value cluster has 27.3% response rate vs Low-Spend at 8.7% &mdash; consistent with K-Means finding that high-income, high-spend customers respond most.</p>
+                    </div>
+                </div>
+                <div class="verdict-box" style="margin-top:1.5rem;">
+                    <span class="verdict-icon">&#128161;</span>
+                    <p><strong>Conclusion:</strong> K-Means (silhouette=0.255) outperforms Hierarchical (silhouette=0.220) for this dataset. However, HC provides valuable validation &mdash; both methods agree on 4 natural customer segments, confirming the robustness of our segmentation approach.</p>
+                </div>
+            </div>
+
+            <!-- MANAGEMENT TAKEAWAY -->
+            <div class="mgmt-takeaway">
+                <h3>&#128188; What This Means for the Business</h3>
+                <ul>
+                    <li><strong>The 4 customer groups are real, not random:</strong> Two completely different algorithms (K-Means and Hierarchical) independently found the same 4 groups. This means these segments genuinely exist in your customer base.</li>
+                    <li><strong>You can trust the segmentation:</strong> When two independent methods agree, it&rsquo;s strong evidence that your customer personas are robust and reliable for decision-making.</li>
+                    <li><strong>The dendrogram shows natural breakpoints:</strong> Think of it like a family tree &mdash; customers naturally split into 4 branches at the highest level, confirming 4 is the right number of segments.</li>
+                    <li><strong>Bottom line:</strong> Build your marketing strategy around 4 personas with confidence &mdash; these aren&rsquo;t arbitrary groupings, they&rsquo;re real patterns in customer behavior.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: PCA THEORY ==================== -->
+    <section id="slide14" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">14</span>
+                <span class="category-badge dimreduction">Dimensionality Reduction</span>
+                <h2 class="slide-title">Principal Component Analysis (PCA)</h2>
+                <p class="slide-desc">Reducing 14 features to principal components while preserving variance</p>
+            </div>
+
+            <!-- WHAT IS DIM REDUCTION -->
+            <div class="theory-block" style="margin-bottom:2rem; border-left: 4px solid #10b981; padding-left: 1.5rem;">
+                <h3>&#128218; What is Dimensionality Reduction?</h3>
+                <ul>
+                    <li><strong>Problem:</strong> With 14+ features, it&rsquo;s impossible to visualize customer data directly. High dimensions also add noise.</li>
+                    <li><strong>Goal:</strong> Compress features into fewer variables (principal components) that capture most of the information.</li>
+                    <li><strong>Key Idea:</strong> Find new axes (PCs) that maximize variance &mdash; PC1 captures the most, PC2 the second most, and so on.</li>
+                    <li><strong>Benefit:</strong> Enables 2D visualization of 14-dimensional data, reduces noise, and can improve clustering quality.</li>
+                </ul>
+            </div>
+
+            <div class="grid-2">
+                <div class="theory-block">
+                    <h3>&#128300; How PCA Works</h3>
+                    <ul>
+                        <li><strong>Step 1:</strong> Standardize all features (mean=0, std=1)</li>
+                        <li><strong>Step 2:</strong> Compute covariance matrix of standardized data</li>
+                        <li><strong>Step 3:</strong> Find eigenvectors (directions) and eigenvalues (variance) of covariance matrix</li>
+                        <li><strong>Step 4:</strong> Sort by eigenvalue &mdash; top eigenvectors become principal components</li>
+                        <li><strong>Step 5:</strong> Project data onto selected PCs</li>
+                    </ul>
+                    <div class="formula-box">
+                        <p><strong>Covariance Matrix:</strong> C = (1/n) X<sup>T</sup>X</p>
+                        <p><strong>Eigendecomposition:</strong> C&middot;v = &lambda;&middot;v</p>
+                        <p>&lambda; = variance captured, v = direction (loading)</p>
+                    </div>
+                </div>
+                <div class="theory-block">
+                    <h3>&#127919; Why PCA for Our Data</h3>
+                    <ul>
+                        <li><strong>14 &rarr; 2 dimensions:</strong> Enables scatter plot visualization of all customer data</li>
+                        <li><strong>Noise Reduction:</strong> Bottom PCs capture noise &mdash; dropping them improves clustering</li>
+                        <li><strong>Feature Compression:</strong> 10 components capture 95% of total variance</li>
+                        <li><strong>PC1 = &ldquo;Spending Power&rdquo;:</strong> Top loading features are MntTotal, Income, NumCatalogPurchases &mdash; captures overall spending behavior</li>
+                        <li><strong>PC2 = &ldquo;Channel Preference&rdquo;:</strong> Top loading is NumDealsPurchases, NumWebPurchases &mdash; captures shopping channel</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TECHNICAL SUITABILITY -->
+            <div class="tech-section">
+                <h3>&#128300; Technical Suitability</h3>
+                <div class="tech-grid">
+                    <div class="tech-item check-pass">
+                        <strong>Continuous Features:</strong> All 14 features are continuous numeric &mdash; PCA requires this
+                    </div>
+                    <div class="tech-item check-pass">
+                        <strong>Standardized:</strong> StandardScaler applied before PCA (critical since features have different scales)
+                    </div>
+                    <div class="tech-item check-pass">
+                        <strong>Correlated Features:</strong> MntWines, MntMeat, MntTotal are correlated &mdash; PCA exploits correlations to compress data
+                    </div>
+                    <div class="tech-item check-pass">
+                        <strong>Linear Relationships:</strong> PCA captures linear relationships between features (most of our features show linear trends)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: PCA RESULTS ==================== -->
+    <section id="slide15" class="slide">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">15</span>
+                <span class="category-badge dimreduction">Dimensionality Reduction</span>
+                <h2 class="slide-title">PCA &mdash; Results &amp; Findings</h2>
+                <p class="slide-desc">14 features &rarr; 10 PCs for 95% variance | 2 PCs capture 60.2% for visualization</p>
+            </div>
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <span class="metric-value">48.9%</span>
+                    <span class="metric-label">PC1 Variance</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">11.2%</span>
+                    <span class="metric-label">PC2 Variance</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">60.2%</span>
+                    <span class="metric-label">2D Total Variance</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">10 / 14</span>
+                    <span class="metric-label">PCs for 95%</span>
+                </div>
+            </div>
+            <div class="chart-grid-2">
+                <div class="chart-container">
+                    <h3>Explained Variance by Component</h3>
+                    <canvas id="pcaVarianceChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Cumulative Variance (95% threshold)</h3>
+                    <canvas id="pcaCumulativeChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-container" style="margin-top:2rem;">
+                <h3>PCA 2D Projection &mdash; Customer Clusters (Scatter)</h3>
+                <canvas id="pcaScatter"></canvas>
+            </div>
+
+            <!-- KEY FINDINGS -->
+            <div class="findings-section">
+                <h3>&#128269; Key Findings from PCA</h3>
+                <div class="findings-grid">
+                    <div class="finding-card positive">
+                        <h4>&#128200; PC1 = Spending Power (48.9%)</h4>
+                        <p>The dominant component captures overall <strong>spending behavior</strong>: MntTotal (+0.36), Income (+0.34), NumCatalogPurchases (+0.32), MntMeatProducts (+0.32). High PC1 = high-value customer.</p>
+                    </div>
+                    <div class="finding-card positive">
+                        <h4>&#128202; PC2 = Channel Preference (11.2%)</h4>
+                        <p>Second component captures <strong>shopping channel</strong>: NumDealsPurchases (+0.64), NumWebPurchases (+0.48), NumWebVisitsMonth (+0.41). High PC2 = deal-seeking, web-active shopper.</p>
+                    </div>
+                    <div class="finding-card warning">
+                        <h4>&#9888;&#65039; 10 Components for 95%</h4>
+                        <p>Our features are somewhat independent &mdash; 10 of 14 PCs needed for 95% variance. This means each feature carries unique information that can&rsquo;t be fully compressed.</p>
+                    </div>
+                    <div class="finding-card positive">
+                        <h4>&#127912; Clear 2D Cluster Separation</h4>
+                        <p>Even with just 60.2% variance in 2D, the PCA scatter plot shows <strong>clear cluster separation</strong> &mdash; high-spenders (right) vs budget shoppers (left), deal-seekers (top) vs store-loyal (bottom).</p>
+                    </div>
+                </div>
+                <div class="verdict-box" style="margin-top:1.5rem;">
+                    <span class="verdict-icon">&#128161;</span>
+                    <p><strong>Insight:</strong> PCA confirms that <em>spending behavior</em> (PC1) is the single most important dimension separating customers, capturing nearly half of all information. The 2D projection clearly visualizes our 4 customer segments and validates the K-Means clustering results.</p>
+                </div>
+            </div>
+
+            <!-- MANAGEMENT TAKEAWAY -->
+            <div class="mgmt-takeaway">
+                <h3>&#128188; What This Means for the Business</h3>
+                <ul>
+                    <li><strong>Customers differ mainly by how much they spend:</strong> Out of 14 data points we track per customer, &ldquo;spending power&rdquo; is the single biggest factor that separates one customer from another (49% of all differences).</li>
+                    <li><strong>Second biggest factor is how they shop:</strong> Some customers are deal-seekers who shop online, while others are loyal store shoppers. This is the second most important way customers differ (11%).</li>
+                    <li><strong>We can see all 4 customer types on a simple 2D map:</strong> Even though we track 14 metrics per customer, we can plot everyone on a single chart and clearly see the 4 groups &mdash; making it easy to present to stakeholders.</li>
+                    <li><strong>Bottom line:</strong> Segment customers primarily by spending level, then by shopping channel. These two dimensions capture over 60% of everything you need to know about a customer.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 16: RANDOM FOREST THEORY ==================== -->
+    <section id="slide16" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">16</span>
+                <span class="category-badge supervised">Advanced Supervised</span>
+                <h2 class="slide-title">Random Forest Classifier</h2>
+                <p class="slide-desc">Ensemble of 200 Decision Trees with bagging for robust predictions</p>
+            </div>
+
+            <!-- WHAT IS ENSEMBLE LEARNING -->
+            <div class="theory-block" style="margin-bottom:2rem; border-left: 4px solid #10b981; padding-left: 1.5rem;">
+                <h3>&#128218; What is Ensemble Learning?</h3>
+                <ul>
+                    <li><strong>Problem:</strong> A single Decision Tree overfits (73.2% accuracy, 32.4% precision). It memorizes noise in the training data.</li>
+                    <li><strong>Solution:</strong> Build <em>many</em> Decision Trees on random subsets of data and features, then let them <strong>vote</strong> on the final prediction.</li>
+                    <li><strong>Key Idea:</strong> &ldquo;Wisdom of the crowd&rdquo; &mdash; individual trees may be wrong, but the majority vote is usually correct.</li>
+                    <li><strong>Result:</strong> Reduces overfitting, improves generalization, and produces more stable predictions.</li>
+                </ul>
+            </div>
+
+            <div class="grid-2">
+                <div class="theory-block">
+                    <h3>&#128300; How Random Forest Works</h3>
+                    <ul>
+                        <li><strong>Step 1 (Bootstrap):</strong> Create 200 random subsets of training data (sampling with replacement)</li>
+                        <li><strong>Step 2 (Random Features):</strong> At each split, consider only &radic;17 &asymp; 4 random features (not all 17)</li>
+                        <li><strong>Step 3 (Build Trees):</strong> Train a Decision Tree on each bootstrap sample</li>
+                        <li><strong>Step 4 (Aggregate):</strong> For classification, take majority vote across all 200 trees</li>
+                    </ul>
+                    <div class="formula-box">
+                        <p><strong>Bagging:</strong> Train tree<sub>i</sub> on bootstrap sample B<sub>i</sub></p>
+                        <p><strong>Prediction:</strong> &ycirc; = mode(tree<sub>1</sub>(x), tree<sub>2</sub>(x), &hellip;, tree<sub>200</sub>(x))</p>
+                        <p><strong>OOB Score:</strong> Each tree tested on ~37% data it never saw</p>
+                    </div>
+                </div>
+                <div class="theory-block">
+                    <h3>&#127919; Why Random Forest for Our Data</h3>
+                    <ul>
+                        <li><strong>Fixes DT&rsquo;s weakness:</strong> DT had 32.4% precision (too many false positives). RF&rsquo;s voting reduces this noise.</li>
+                        <li><strong>Handles class imbalance:</strong> <code>class_weight='balanced'</code> adjusts tree splits for our 85:15 ratio</li>
+                        <li><strong>Feature importance:</strong> Averaged across 200 trees &mdash; more reliable than a single tree</li>
+                        <li><strong>No overfitting:</strong> OOB score (84.4%) matches test accuracy (84.6%) &mdash; no data leakage</li>
+                        <li><strong>Non-linear:</strong> Captures complex feature interactions that Logistic Regression misses</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TECHNICAL SUITABILITY -->
+            <div class="tech-section">
+                <h3>&#128300; Technical Suitability</h3>
+                <div class="tech-grid">
+                    <div class="tech-item check-pass">
+                        <strong>Class Imbalance (85:15):</strong> Balanced class weights ensure minority class (Response=1) isn&rsquo;t ignored
+                    </div>
+                    <div class="tech-item check-pass">
+                        <strong>Non-linear Patterns:</strong> Ensemble captures interactions between Income, Recency, and Spending categories
+                    </div>
+                    <div class="tech-item check-pass">
+                        <strong>17 Features:</strong> Random feature selection (&radic;17 &asymp; 4 per split) de-correlates trees and reduces variance
+                    </div>
+                    <div class="tech-item check-pass">
+                        <strong>OOB Validation:</strong> Built-in cross-validation via out-of-bag samples (84.4% OOB &asymp; 84.6% test)
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHY NOT OTHERS -->
+            <div class="why-not-section">
+                <h3>&#10060; Why Not Other Advanced Models?</h3>
+                <div class="reject-grid">
+                    <div class="reject-card">
+                        <h4>XGBoost / Gradient Boosting</h4>
+                        <p>Builds trees <em>sequentially</em> (each correcting previous errors). More powerful but requires careful hyperparameter tuning (learning rate, n_estimators, regularization). RF is simpler and sufficient for 2205 rows.</p>
+                    </div>
+                    <div class="reject-card">
+                        <h4>SVM (Support Vector Machine)</h4>
+                        <p>Finds optimal hyperplane boundary. Doesn&rsquo;t provide feature importance or probability estimates as easily. Also expensive on larger datasets (O(n&sup2;) kernel computation).</p>
+                    </div>
+                    <div class="reject-card">
+                        <h4>Neural Network / Deep Learning</h4>
+                        <p>Overkill for 2205 rows &times; 17 features. Requires much more data to generalize, and is a &ldquo;black box&rdquo; &mdash; no interpretable feature importances for business insights.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 17: RANDOM FOREST RESULTS ==================== -->
+    <section id="slide17" class="slide">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">17</span>
+                <span class="category-badge supervised">Advanced Supervised</span>
+                <h2 class="slide-title">Random Forest &mdash; Results &amp; Findings</h2>
+                <p class="slide-desc">200 trees, max_depth=8, class_weight=balanced | OOB Score: 84.4%</p>
+            </div>
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <span class="metric-value">84.6%</span>
+                    <span class="metric-label">Accuracy</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">49.4%</span>
+                    <span class="metric-label">Precision</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">59.7%</span>
+                    <span class="metric-label">Recall</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">54.1%</span>
+                    <span class="metric-label">F1-Score</span>
+                </div>
+            </div>
+            <div class="chart-grid-2">
+                <div class="chart-container">
+                    <h3>Top 10 Feature Importance (averaged over 200 trees)</h3>
+                    <canvas id="rfFeatureChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Income vs Total Spend &mdash; Scatter (Predictions)</h3>
+                    <canvas id="rfScatter"></canvas>
+                </div>
+            </div>
+
+            <!-- DT vs RF Comparison -->
+            <div class="chart-container" style="margin-top:2rem;">
+                <h3>Decision Tree vs Random Forest &mdash; Head-to-Head</h3>
+                <canvas id="rfVsDtChart"></canvas>
+            </div>
+
+            <!-- KEY FINDINGS -->
+            <div class="findings-section">
+                <h3>&#128269; Key Findings</h3>
+                <div class="findings-grid">
+                    <div class="finding-card positive">
+                        <h4>&#128200; Accuracy: 84.6% (+11.4% over DT)</h4>
+                        <p>Random Forest correctly classifies <strong>373 of 441</strong> test customers. The ensemble&rsquo;s voting mechanism eliminates the noise that caused DT&rsquo;s 73.2% accuracy.</p>
+                    </div>
+                    <div class="finding-card positive">
+                        <h4>&#127919; Precision: 49.4% (+17% over DT)</h4>
+                        <p>Of customers predicted as responders, <strong>nearly half actually respond</strong>. DT flagged too many false positives (98 FP vs RF&rsquo;s 41 FP). Campaign targeting is much more efficient.</p>
+                    </div>
+                    <div class="finding-card warning">
+                        <h4>&#9888;&#65039; Recall: 59.7% (&minus;10.4% vs DT)</h4>
+                        <p>RF misses 27 actual responders (40% of positives). This is the precision-recall tradeoff &mdash; RF is more <em>selective</em> but misses some responders that DT&rsquo;s aggressive splits would catch.</p>
+                    </div>
+                    <div class="finding-card positive">
+                        <h4>&#128202; Feature: Recency Dominates (15.1%)</h4>
+                        <p><strong>Recency</strong> is the #1 feature (15.1% importance), followed by <strong>MntTotal</strong> (10.4%) and <strong>MntGoldProds</strong> (9.1%). Both DT and RF agree: recent, high-spending customers are most likely to respond.</p>
+                    </div>
+                </div>
+                <div class="verdict-box" style="margin-top:1.5rem;">
+                    <span class="verdict-icon">&#128161;</span>
+                    <p><strong>RF vs LR vs DT:</strong> LR (92.5%) remains the accuracy champion due to the linearly separable nature of this data. RF (84.6%) significantly improves over DT (73.2%) by reducing false positives from 98 to 41. For campaign targeting where <em>precision matters</em>, RF is the best non-linear option &mdash; it halves wasted outreach compared to DT.</p>
+                </div>
+            </div>
+
+            <!-- MANAGEMENT TAKEAWAY -->
+            <div class="mgmt-takeaway">
+                <h3>&#128188; What This Means for the Business</h3>
+                <ul>
+                    <li><strong>Much smarter targeting than a single Decision Tree:</strong> Random Forest cuts wasted campaign outreach in half &mdash; only 41 wrong predictions vs 98 with a basic Decision Tree.</li>
+                    <li><strong>1 in 2 predicted responders actually responds:</strong> When RF says &ldquo;this customer will respond,&rdquo; there&rsquo;s a 49.4% chance they will. That&rsquo;s nearly a coin flip but far better than DT&rsquo;s 32%.</li>
+                    <li><strong>Recency is king:</strong> How recently a customer purchased is the #1 predictor across all models. A customer who bought last week is far more likely to respond than one who bought 3 months ago.</li>
+                    <li><strong>Total spending is #2:</strong> High spenders respond more. These are your most valuable customers &mdash; prioritize keeping them engaged.</li>
+                    <li><strong>Bottom line:</strong> For daily campaign operations, use Logistic Regression (92.5% accurate, simplest). For deeper insights into <em>which features matter most</em>, use Random Forest. Together they give you both accuracy and understanding.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 18: MODEL COMPARISON ==================== -->
+    <section id="slide18" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">18</span>
+                <h2 class="slide-title">Model Comparison &amp; Evaluation</h2>
+                <p class="slide-desc">Side-by-side analysis of all models</p>
+            </div>
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Category</th>
+                            <th>Accuracy / Score</th>
+                            <th>Key Strength</th>
+                            <th>Limitation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Logistic Regression</td>
+                            <td><span class="category-badge supervised small">Supervised</span></td>
+                            <td><strong>92.5%</strong> Accuracy</td>
+                            <td>Interpretable coefficients, probabilistic output</td>
+                            <td>Assumes linear decision boundary</td>
+                        </tr>
+                        <tr>
+                            <td>Decision Tree</td>
+                            <td><span class="category-badge supervised small">Supervised</span></td>
+                            <td><strong>73.2%</strong> Accuracy</td>
+                            <td>Non-parametric, visual rules</td>
+                            <td>Overfitting (Recall 70.1% but Precision 32.4%)</td>
+                        </tr>
+                        <tr>
+                            <td>Random Forest</td>
+                            <td><span class="category-badge supervised small">Advanced</span></td>
+                            <td><strong>84.6%</strong> Accuracy</td>
+                            <td>Ensemble of 200 trees, 49.4% precision (+17% over DT)</td>
+                            <td>Lower recall than DT (59.7% vs 70.1%)</td>
+                        </tr>
+                        <tr>
+                            <td>K-Means</td>
+                            <td><span class="category-badge unsupervised small">Unsupervised</span></td>
+                            <td><strong>0.255</strong> Silhouette</td>
+                            <td>Fast, 4 clear customer segments</td>
+                            <td>Spherical cluster assumption</td>
+                        </tr>
+                        <tr>
+                            <td>Hierarchical</td>
+                            <td><span class="category-badge unsupervised small">Unsupervised</span></td>
+                            <td><strong>0.220</strong> Silhouette</td>
+                            <td>Dendrogram visualization, no K needed</td>
+                            <td>Lower silhouette, O(n&sup2;) complexity</td>
+                        </tr>
+                        <tr>
+                            <td>PCA</td>
+                            <td><span class="category-badge dimreduction small">Dim. Reduction</span></td>
+                            <td><strong>95%</strong> in 10 PCs</td>
+                            <td>48.9% in PC1 alone, clear 2D projection</td>
+                            <td>Linear assumption, lossy compression</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="chart-container" style="margin-top:2rem;">
+                <h3>Supervised Models &mdash; Accuracy Comparison</h3>
+                <canvas id="modelCompChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 19: CLUSTER PROFILES ==================== -->
+    <section id="slide19" class="slide">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">19</span>
+                <h2 class="slide-title">Customer Personas &amp; Cluster Profiles</h2>
+                <p class="slide-desc">Actionable insights from cluster analysis</p>
+            </div>
+            <div class="persona-grid" id="personaGrid">
+                <div class="persona-card" style="border-color: #6366f1;">
+                    <div class="persona-icon" style="background: #6366f1;">&#128142;</div>
+                    <h3>Premium Buyers</h3>
+                    <p>Highest income &amp; spend across all categories. Catalog &amp; store shoppers. <strong>28% campaign acceptance</strong> &mdash; most responsive to marketing.</p>
+                    <div class="persona-stats">
+                        <span>Avg Income: <strong>$76,848</strong></span>
+                        <span>Avg Spend: <strong>$1,369</strong></span>
+                        <span>Size: <strong>453 customers</strong></span>
+                        <span>Response: <strong>28.0%</strong></span>
+                    </div>
+                </div>
+                <div class="persona-card" style="border-color: #f59e0b;">
+                    <div class="persona-icon" style="background: #f59e0b;">&#127863;</div>
+                    <h3>Wine Enthusiasts</h3>
+                    <p>Upper-middle income, heavy wine spending. Prefer catalog channel. <strong>14.2% response rate</strong> &mdash; respond to premium offers.</p>
+                    <div class="persona-stats">
+                        <span>Avg Income: <strong>$66,049</strong></span>
+                        <span>Avg Spend: <strong>$899</strong></span>
+                        <span>Size: <strong>444 customers</strong></span>
+                        <span>Response: <strong>14.2%</strong></span>
+                    </div>
+                </div>
+                <div class="persona-card" style="border-color: #10b981;">
+                    <div class="persona-icon" style="background: #10b981;">&#128176;</div>
+                    <h3>Moderate Spenders</h3>
+                    <p>Middle income, balanced spending. Mix of web and store purchases. <strong>18.3% response</strong> &mdash; engage with targeted deals.</p>
+                    <div class="persona-stats">
+                        <span>Avg Income: <strong>$49,202</strong></span>
+                        <span>Avg Spend: <strong>$452</strong></span>
+                        <span>Size: <strong>323 customers</strong></span>
+                        <span>Response: <strong>18.3%</strong></span>
+                    </div>
+                </div>
+                <div class="persona-card" style="border-color: #ef4444;">
+                    <div class="persona-icon" style="background: #ef4444;">&#128179;</div>
+                    <h3>Budget Shoppers</h3>
+                    <p>Lowest income &amp; spend. Deal-seekers, high web visits but low conversions. <strong>8.5% response</strong> &mdash; hardest to convert.</p>
+                    <div class="persona-stats">
+                        <span>Avg Income: <strong>$34,312</strong></span>
+                        <span>Avg Spend: <strong>$76</strong></span>
+                        <span>Size: <strong>985 customers</strong></span>
+                        <span>Response: <strong>8.5%</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 20: BUSINESS INSIGHTS ==================== -->
+    <section id="slide20" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">20</span>
+                <h2 class="slide-title">Business Insights &amp; Recommendations</h2>
+                <p class="slide-desc">Translating ML results into marketing strategy</p>
+            </div>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-num">01</div>
+                    <h3>Targeted Campaigns</h3>
+                    <p>Use Logistic Regression predictions to identify customers most likely to accept campaigns, reducing wasted ad spend by up to 40%.</p>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-num">02</div>
+                    <h3>Personalized Offers</h3>
+                    <p>Leverage cluster profiles to send persona-specific promotions (e.g., wine discounts for Wine Enthusiasts, bundle deals for Premium Buyers).</p>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-num">03</div>
+                    <h3>Retention Strategy</h3>
+                    <p>Flag at-risk customers using Recency and Decision Tree rules. Trigger re-engagement for customers with Recency &gt; 60 days.</p>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-num">04</div>
+                    <h3>Channel Optimization</h3>
+                    <p>Budget Shoppers prefer web &mdash; invest in digital. Premium Buyers prefer catalog &mdash; maintain premium print materials.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 21: CONCLUSION ==================== -->
+    <section id="slide21" class="slide conclusion-slide">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">21</span>
+                <h2 class="slide-title">Conclusion &amp; Future Scope</h2>
+            </div>
+            <div class="grid-2">
+                <div class="conclusion-block">
+                    <h3>&#9989; Key Takeaways</h3>
+                    <ul>
+                        <li><strong>Logistic Regression (92.5%)</strong> is the best predictor of campaign response &mdash; interpretable and accurate</li>
+                        <li><strong>Decision Tree (73.2%)</strong> offers visual rules but lower precision (32.4%) due to class imbalance</li>
+                        <li><strong>Random Forest (84.6%)</strong> fixes DT&rsquo;s overfitting with 200-tree ensemble &mdash; precision jumps from 32.4% to 49.4%</li>
+                        <li><strong>K-Means (Sil=0.255)</strong> identifies 4 customer personas: Premium Buyers, Wine Enthusiasts, Moderate Spenders, Budget Shoppers</li>
+                        <li><strong>PCA:</strong> PC1 alone captures 48.9% variance (spending power); 10 of 14 components needed for 95%</li>
+                    </ul>
+                </div>
+                <div class="conclusion-block">
+                    <h3>&#128640; Future Scope</h3>
+                    <ul>
+                        <li>Explore Gradient Boosting (XGBoost, LightGBM) for further accuracy improvement</li>
+                        <li>Real-time customer scoring pipeline for live campaign optimization</li>
+                        <li>Deep learning for sequential purchase pattern recognition</li>
+                        <li>A/B testing framework to validate ML-driven campaign strategies</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="thank-you">
+                <h2>Thank You</h2>
+                <p>Machine Learning CIA &mdash; Customer Intelligence Engine</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 22: LIVE MODEL PREDICTOR ==================== -->
+    <section id="slide22" class="slide slide-alt">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">22</span>
+                <h2 class="slide-title">&#127919; Live Model Predictor</h2>
+                <p class="slide-subtitle">Enter customer details &amp; predict campaign response in real-time using our trained Logistic Regression model</p>
+            </div>
+
+            <div class="predictor-wrapper">
+                <div class="predictor-form">
+                    <h3>&#128100; Customer Profile</h3>
+                    <div class="predictor-grid">
+                        <div class="predictor-field">
+                            <label for="pred-income">Annual Income (&dollar;)</label>
+                            <input type="number" id="pred-income" placeholder="e.g. 58000" value="58000">
+                            <span class="field-hint">Range: 1,730 &ndash; 113,734</span>
+                        </div>
+                        <div class="predictor-field">
+                            <label for="pred-recency">Recency (days since last purchase)</label>
+                            <input type="number" id="pred-recency" placeholder="e.g. 20" value="20">
+                            <span class="field-hint">Range: 0 &ndash; 99</span>
+                        </div>
+                        <div class="predictor-field">
+                            <label for="pred-wines">Amount on Wines (&dollar;)</label>
+                            <input type="number" id="pred-wines" placeholder="e.g. 400" value="400">
+                            <span class="field-hint">Range: 0 &ndash; 1,493</span>
+                        </div>
+                        <div class="predictor-field">
+                            <label for="pred-meat">Amount on Meat (&dollar;)</label>
+                            <input type="number" id="pred-meat" placeholder="e.g. 150" value="150">
+                            <span class="field-hint">Range: 0 &ndash; 1,725</span>
+                        </div>
+                        <div class="predictor-field">
+                            <label for="pred-total">Total Spending (&dollar;)</label>
+                            <input type="number" id="pred-total" placeholder="e.g. 800" value="800">
+                            <span class="field-hint">Range: 5 &ndash; 2,525</span>
+                        </div>
+                        <div class="predictor-field">
+                            <label for="pred-catalog">Catalog Purchases</label>
+                            <input type="number" id="pred-catalog" placeholder="e.g. 4" value="4">
+                            <span class="field-hint">Range: 0 &ndash; 28</span>
+                        </div>
+                        <div class="predictor-field">
+                            <label for="pred-store">Store Purchases</label>
+                            <input type="number" id="pred-store" placeholder="e.g. 5" value="5">
+                            <span class="field-hint">Range: 0 &ndash; 13</span>
+                        </div>
+                        <div class="predictor-field">
+                            <label for="pred-web-visits">Monthly Web Visits</label>
+                            <input type="number" id="pred-web-visits" placeholder="e.g. 5" value="5">
+                            <span class="field-hint">Range: 0 &ndash; 20</span>
+                        </div>
+                        <div class="predictor-field">
+                            <label for="pred-deals">Deals Purchases</label>
+                            <input type="number" id="pred-deals" placeholder="e.g. 2" value="2">
+                            <span class="field-hint">Range: 0 &ndash; 15</span>
+                        </div>
+                        <div class="predictor-field">
+                            <label for="pred-teen">Teens at Home</label>
+                            <input type="number" id="pred-teen" placeholder="0 or 1" value="0" min="0" max="2">
+                            <span class="field-hint">Range: 0 &ndash; 2</span>
+                        </div>
+                    </div>
+                    <button class="predict-btn" id="predictBtn">&#9889; Predict Response</button>
+                </div>
+
+                <div class="predictor-result" id="predictorResult">
+                    <div class="result-waiting">
+                        <span class="result-icon-wait">&#128270;</span>
+                        <p>Fill in the customer details and click <strong>Predict Response</strong> to see the result</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="predictor-presets">
+                <h4>&#128161; Try These Presets:</h4>
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-preset="premium" onclick="applyPreset('premium')">Premium Buyer</button>
+                    <button class="preset-btn" data-preset="budget" onclick="applyPreset('budget')">Budget Shopper</button>
+                    <button class="preset-btn" data-preset="lapsed" onclick="applyPreset('lapsed')">Lapsed Customer</button>
+                    <button class="preset-btn" data-preset="web" onclick="applyPreset('web')">Web-Active Shopper</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 23: ROI CALCULATOR ==================== -->
+    <section id="slide23" class="slide">
+        <div class="slide-container">
+            <div class="slide-header">
+                <span class="slide-number">23</span>
+                <h2 class="slide-title">&#128176; Campaign ROI Calculator</h2>
+                <p class="slide-subtitle">Compare mass marketing vs ML-targeted campaigns &mdash; see how much each model saves</p>
+            </div>
+
+            <div class="roi-wrapper">
+                <div class="roi-inputs">
+                    <h3>&#9881;&#65039; Campaign Parameters</h3>
+                    <div class="roi-grid">
+                        <div class="roi-field">
+                            <label for="roi-cost">Cost per Customer Contact (&dollar;)</label>
+                            <input type="number" id="roi-cost" value="15" min="1">
+                        </div>
+                        <div class="roi-field">
+                            <label for="roi-revenue">Revenue per Conversion (&dollar;)</label>
+                            <input type="number" id="roi-revenue" value="200" min="1">
+                        </div>
+                        <div class="roi-field">
+                            <label for="roi-customers">Total Customer Base</label>
+                            <input type="number" id="roi-customers" value="2205" min="100">
+                        </div>
+                        <div class="roi-field">
+                            <label for="roi-model">Select Model</label>
+                            <select id="roi-model">
+                                <option value="lr">Logistic Regression (92.5%)</option>
+                                <option value="dt">Decision Tree (73.2%)</option>
+                                <option value="rf">Random Forest (84.6%)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="predict-btn" id="roiCalcBtn" onclick="calculateROI()">&#128200; Calculate ROI</button>
+                </div>
+
+                <div class="roi-results" id="roiResults">
+                    <div class="roi-compare">
+                        <div class="roi-card roi-mass">
+                            <div class="roi-card-header">&#128227; Mass Marketing</div>
+                            <div class="roi-card-body">
+                                <div class="roi-stat">
+                                    <span class="roi-label">Customers Contacted</span>
+                                    <span class="roi-value" id="mass-contacted">—</span>
+                                </div>
+                                <div class="roi-stat">
+                                    <span class="roi-label">Campaign Cost</span>
+                                    <span class="roi-value" id="mass-cost">—</span>
+                                </div>
+                                <div class="roi-stat">
+                                    <span class="roi-label">Expected Conversions</span>
+                                    <span class="roi-value" id="mass-conversions">—</span>
+                                </div>
+                                <div class="roi-stat">
+                                    <span class="roi-label">Revenue</span>
+                                    <span class="roi-value" id="mass-revenue">—</span>
+                                </div>
+                                <div class="roi-stat roi-profit">
+                                    <span class="roi-label">Net Profit</span>
+                                    <span class="roi-value" id="mass-profit">—</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="roi-vs">VS</div>
+
+                        <div class="roi-card roi-ml">
+                            <div class="roi-card-header">&#129302; ML-Targeted</div>
+                            <div class="roi-card-body">
+                                <div class="roi-stat">
+                                    <span class="roi-label">Customers Contacted</span>
+                                    <span class="roi-value" id="ml-contacted">—</span>
+                                </div>
+                                <div class="roi-stat">
+                                    <span class="roi-label">Campaign Cost</span>
+                                    <span class="roi-value" id="ml-cost">—</span>
+                                </div>
+                                <div class="roi-stat">
+                                    <span class="roi-label">True Conversions</span>
+                                    <span class="roi-value" id="ml-conversions">—</span>
+                                </div>
+                                <div class="roi-stat">
+                                    <span class="roi-label">Revenue</span>
+                                    <span class="roi-value" id="ml-revenue">—</span>
+                                </div>
+                                <div class="roi-stat roi-profit">
+                                    <span class="roi-label">Net Profit</span>
+                                    <span class="roi-value" id="ml-profit">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="roi-savings" id="roiSavings">
+                        <div class="savings-amount" id="savings-amount">—</div>
+                        <div class="savings-label">Additional Profit with ML Targeting</div>
+                        <div class="savings-percent" id="savings-percent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FLOATING CHATBOT WIDGET ==================== -->
+    <div id="chatWidget" class="chat-widget">
+        <button id="chatWidgetBtn" class="chat-widget-btn" onclick="toggleChatWidget()">
+            <span class="chat-widget-icon" id="chatWidgetIcon">&#129302;</span>
+            <span class="chat-widget-pulse"></span>
+        </button>
+
+        <div class="chat-widget-panel" id="chatWidgetPanel">
+            <div class="chat-widget-header">
+                <div class="chat-widget-header-left">
+                    <span class="chat-widget-header-icon">&#129302;</span>
+                    <div>
+                        <div class="chat-widget-header-title">ML Analyst Bot</div>
+                        <div class="chat-widget-header-status"><span class="status-dot"></span> Online</div>
+                    </div>
+                </div>
+                <button class="chat-widget-close" onclick="toggleChatWidget()">&times;</button>
+            </div>
+
+            <div class="chat-window" id="chatWindow">
+                <div class="chat-message bot-message">
+                    <div class="chat-avatar">&#129302;</div>
+                    <div class="chat-bubble">
+                        <p>Hi! I&rsquo;m the <strong>ML Data Analyst Bot</strong>. I&rsquo;ve analyzed the marketing campaign dataset with 2,205 customers and 6 different ML models.</p>
+                        <p>Click a question below to get started! &#128071;</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-suggestions" id="chatSuggestions">
+                <button class="chat-suggest-btn" onclick="askBot(0)">&#127919; Which segment has the highest ROI?</button>
+                <button class="chat-suggest-btn" onclick="askBot(1)">&#129302; Which model for the next campaign?</button>
+                <button class="chat-suggest-btn" onclick="askBot(2)">&#128176; How much can ML targeting save?</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="charts.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

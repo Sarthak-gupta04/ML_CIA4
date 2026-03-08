@@ -1,0 +1,62 @@
+{
+  "accuracy": 77.1,
+  "precision": 37.7,
+  "recall": 77.6,
+  "f1_score": 50.7,
+  "confusion_matrix": [
+    [
+      288,
+      86
+    ],
+    [
+      15,
+      52
+    ]
+  ],
+  "feature_importance": {
+    "labels": [
+      "NumStorePurchases",
+      "NumWebVisitsMonth",
+      "Recency",
+      "Teenhome",
+      "Income",
+      "NumCatalogPurchases",
+      "MntMeatProducts",
+      "NumDealsPurchases",
+      "MntTotal",
+      "MntWines",
+      "NumWebPurchases",
+      "MntFishProducts",
+      "MntSweetProducts",
+      "MntFruits",
+      "MntGoldProds",
+      "Kidhome",
+      "Age"
+    ],
+    "values": [
+      -0.816,
+      0.7726,
+      -0.6875,
+      -0.6382,
+      0.4644,
+      0.4452,
+      0.3789,
+      0.3153,
+      0.2948,
+      0.2831,
+      0.133,
+      -0.0973,
+      -0.0499,
+      -0.0351,
+      0.0285,
+      -0.0247,
+      -0.017
+    ]
+  },
+  "train_size": 1764,
+  "test_size": 441,
+  "class_balance": {
+    "no_response": 1872,
+    "response": 333
+  }
+}
